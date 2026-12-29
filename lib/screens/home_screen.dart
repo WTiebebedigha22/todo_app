@@ -24,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
         final tasks = snap.data?.docs.map(TodoTask.fromDoc).toList() ?? [];
         return Scaffold(
           body: SafeArea(child: IndexedStack(index:tab,children:[
-            _dashboard(tasks,ref,user), _calendar(tasks), _insights(tasks), _profile(user),
+            _dashboard(tasks,ref,user,snap), _calendar(tasks), _insights(tasks), _profile(user),
           ])),
           floatingActionButton: tab == 0 ? FloatingActionButton(
             onPressed:()=>showTodoSheet(context),backgroundColor:AppTheme.violet,foregroundColor:Colors.white,
@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _dashboard(List<TodoTask> tasks, CollectionReference<Map<String,dynamic>> ref, User user) {
+  Widget _dashboard(List<TodoTask> tasks, CollectionReference<Map<String,dynamic>> ref, User user, AsyncSnapshot<QuerySnapshot<Map<String,dynamic>>> snapshot) {
     final now=DateTime.now();
     final name=user.displayName ?? user.email?.split('@').first ?? 'there';
     final greeting=now.hour<12?'Good morning':now.hour<17?'Good afternoon':'Good evening';
@@ -71,9 +71,9 @@ class _HomeScreenState extends State<HomeScreen> {
       Row(children:[Text(filter=='All'?'Your tasks':filter+' tasks',style:const TextStyle(fontWeight:FontWeight.w800,fontSize:17)),
         const Spacer(),Text(visible.length.toString()+' items',style:TextStyle(color:Theme.of(context).hintColor,fontSize:12))]),
       const SizedBox(height:10),
-      if(snap.connectionState==ConnectionState.waiting && snap.data==null)
+      if(snapshot.connectionState==ConnectionState.waiting && snapshot.data==null)
         const Padding(padding:EdgeInsets.all(28),child:Center(child:CircularProgressIndicator()))
-      else if(snap.hasError)
+      else if(snapshot.hasError)
         const Padding(padding:EdgeInsets.all(24),child:Text('Could not load your tasks.'))
       else if(visible.isEmpty) _empty()
       else ...visible.map((t)=>Padding(padding:const EdgeInsets.only(bottom:10),child:_taskCard(t,ref))),
