@@ -131,12 +131,19 @@ class _HomeScreenState extends State<HomeScreen> {
     Text('Tap + to add your first task.',style:TextStyle(color:Theme.of(context).hintColor)),
   ]));
 
-  Widget _calendar(List<TodoTask> tasks)=>ListView(padding:const EdgeInsets.fromLTRB(22,28,22,110),children:[
-    Text('Calendar',style:Theme.of(context).textTheme.headlineLarge?.copyWith(fontWeight:FontWeight.w800)),
-    const SizedBox(height:6),Text('Your tasks with due dates',style:TextStyle(color:Theme.of(context).hintColor)),
-    const SizedBox(height:20),
-    ...tasks.where((t)=>t.dueAt!=null).toList()..sort((a,b)=>a.dueAt!.compareTo(b.dueAt!)),
-  ].whereType<Widget>().toList());
+  Widget _calendar(List<TodoTask> tasks) {
+    final scheduled = tasks.where((t)=>t.dueAt!=null).toList()
+      ..sort((a,b)=>a.dueAt!.compareTo(b.dueAt!));
+    return ListView(padding:const EdgeInsets.fromLTRB(22,28,22,110),children:[
+      Text('Calendar',style:Theme.of(context).textTheme.headlineLarge?.copyWith(fontWeight:FontWeight.w800)),
+      const SizedBox(height:6),Text('Your tasks with due dates',style:TextStyle(color:Theme.of(context).hintColor)),
+      const SizedBox(height:20),
+      if(scheduled.isEmpty) _empty() else ...scheduled.map((t)=>Card(
+        child:ListTile(leading:const Icon(Icons.event_available,color:AppTheme.violet),
+          title:Text(t.title),subtitle:Text(DateFormat('EEEE, d MMM • h:mm a').format(t.dueAt!)),
+          trailing:Icon(t.completed?Icons.check_circle:Icons.circle_outlined,color:t.completed?AppTheme.violet:Theme.of(context).hintColor)))),
+    ]);
+  }
 
   Widget _insights(List<TodoTask> tasks) {
     final done=tasks.where((t)=>t.completed).length;
