@@ -10,6 +10,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await TaskStore.instance.initialize();
   await NotificationService.instance.initialize();
+  await TaskStore.instance.rescheduleReminders();
   runApp(const TodoListApp());
 }
 
