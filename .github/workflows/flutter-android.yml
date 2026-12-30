@@ -1,6 +1,7 @@
 name: Flutter Android validation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/one-ui-productivity-redesign
