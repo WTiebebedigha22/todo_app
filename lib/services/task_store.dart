@@ -29,7 +29,7 @@ class TaskStore {
     }
   }
 
-  Future<void> add(TodoTask task) async {
+  Future<void> rescheduleReminders() async {\n    for (final task in tasks.value) {\n      await _syncReminder(task);\n    }\n  }\n\n  Future<void> add(TodoTask task) async {
     tasks.value = [...tasks.value, task]..sort(_sortTasks);
     await _persist();
     await _syncReminder(task);
@@ -72,7 +72,7 @@ class TaskStore {
     );
   }
 
-  int _notificationId(String id) => id.hashCode & 0x7fffffff;
+  int _notificationId(String id) {\n    var hash = 0x811c9dc5;\n    for (final unit in id.codeUnits) {\n      hash = ((hash ^ unit) * 0x01000193) & 0x7fffffff;\n    }\n    return hash;\n  }
 
   Future<void> _persist() async {
     await _preferences?.setString(
