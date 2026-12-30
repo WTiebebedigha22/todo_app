@@ -66,6 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
           tooltip: 'Notification permission',
           onPressed: () async {
             final granted = await NotificationService.instance.requestPermission();
+            if (granted) await TaskStore.instance.rescheduleReminders();
             if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text(granted ? 'Notifications are enabled.' : 'Enable notifications in Android settings to receive reminders.'),
@@ -274,6 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
       subtitle: const Text('Enable task reminder notifications'),
       onTap: () async {
         final granted = await NotificationService.instance.requestPermission();
+        if (granted) await TaskStore.instance.rescheduleReminders();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(granted ? 'Notifications are enabled.' : 'Allow notifications in Android settings.'),
