@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:todo_app/models/task_model.dart';
 import 'package:todo_app/services/task_store.dart';
+import 'package:todo_app/services/notification_service.dart';
 import 'package:todo_app/theme/app_theme.dart';
 
 Future<void> showTodoSheet(BuildContext context, {TodoTask? task}) =>
@@ -55,6 +56,9 @@ class _TodoSheetState extends State<_TodoSheet> {
         completed: widget.task?.completed ?? false,
         reminder: reminder,
       );
+      if (reminder && dueAt != null && dueAt.isAfter(DateTime.now())) {
+        await NotificationService.instance.requestPermission();
+      }
       if (widget.task == null) {
         await TaskStore.instance.add(saved);
       } else {
