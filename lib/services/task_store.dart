@@ -70,8 +70,6 @@ class TaskStore {
       await NotificationService.instance.cancel(id);
       return;
     }
-    final allowed = await NotificationService.instance.requestPermission();
-    if (!allowed) return;
     await NotificationService.instance.schedule(
       id: id,
       title: task.title,
