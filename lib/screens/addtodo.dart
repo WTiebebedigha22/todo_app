@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 class AddTodo extends StatefulWidget {
   const AddTodo({super.key});
@@ -14,7 +13,14 @@ class _AddTodoState extends State<AddTodo> {
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
 
-  addTaskToDatabase() async {
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> addTaskToDatabase() async {
     try {
       final FirebaseAuth auth = FirebaseAuth.instance;
       final user = auth.currentUser ;
@@ -32,12 +38,12 @@ class _AddTodoState extends State<AddTodo> {
           'description': descriptionController.text,
           'time': time.toString(),
         });
-        Fluttertoast.showToast(msg: 'Task Added Successfully');
+        _showMessage('Task Added Successfully');
       } else {
-        Fluttertoast.showToast(msg: 'User  not logged in');
+        _showMessage('User not logged in');
       }
     } catch (e) {
-      Fluttertoast.showToast(msg: 'Error adding task: $e');
+      _showMessage('Error adding task: $e');
     }
   }
 
