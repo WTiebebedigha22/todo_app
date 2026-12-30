@@ -5,13 +5,10 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services")
 }
 
 extensions.configure<ApplicationExtension> {
     namespace = "com.example.todo_app"
-    // Current AndroidX plugins, including path_provider_android, require API 36.
-    // Keep targetSdk controlled by Flutter's configured default.
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -30,18 +27,14 @@ extensions.configure<ApplicationExtension> {
 
     buildTypes {
         getByName("release") {
-            // Replace with a private release signing configuration before publishing.
+            // Preserve the previous test APK signing identity for in-place updates.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
 }
 
 kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
-    }
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
-flutter {
-    source = "../.."
-}
+flutter { source = "../.." }
