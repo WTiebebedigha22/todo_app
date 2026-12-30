@@ -29,7 +29,13 @@ class TaskStore {
     }
   }
 
-  Future<void> rescheduleReminders() async {\n    for (final task in tasks.value) {\n      await _syncReminder(task);\n    }\n  }\n\n  Future<void> add(TodoTask task) async {
+  Future<void> rescheduleReminders() async {\n    for (final task in tasks.value) {\n      await _syncReminder(task);\n    }\n  }\n\n  Future<void> rescheduleReminders() async {
+    for (final task in tasks.value) {
+      await _syncReminder(task);
+    }
+  }
+
+  Future<void> add(TodoTask task) async {
     tasks.value = [...tasks.value, task]..sort(_sortTasks);
     await _persist();
     await _syncReminder(task);
@@ -64,6 +70,8 @@ class TaskStore {
       await NotificationService.instance.cancel(id);
       return;
     }
+    final allowed = await NotificationService.instance.requestPermission();
+    if (!allowed) return;
     await NotificationService.instance.schedule(
       id: id,
       title: task.title,
