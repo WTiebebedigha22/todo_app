@@ -10,7 +10,9 @@ plugins {
 
 extensions.configure<ApplicationExtension> {
     namespace = "com.example.todo_app"
-    compileSdk = flutter.compileSdkVersion
+    // AndroidX dependencies require API 34+. Compile against 35 while
+    // keeping targetSdk controlled by Flutter's configured default.
+    compileSdk = 35
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
