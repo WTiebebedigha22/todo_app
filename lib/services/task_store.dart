@@ -29,7 +29,7 @@ class TaskStore {
     }
   }
 
-  Future<void> rescheduleReminders() async {\n    for (final task in tasks.value) {\n      await _syncReminder(task);\n    }\n  }\n\n  Future<void> rescheduleReminders() async {
+  Future<void> rescheduleReminders() async {
     for (final task in tasks.value) {
       await _syncReminder(task);
     }
