@@ -25,7 +25,6 @@ class NotificationService {
     );
     await _plugin.initialize(settings: settings);
     _ready = true;
-    await requestPermission();
   }
 
   Future<bool> requestPermission() async {
