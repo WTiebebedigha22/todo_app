@@ -23,7 +23,7 @@ class NotificationService {
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       iOS: DarwinInitializationSettings(),
     );
-    await _plugin.initialize(settings: settings);
+    await _plugin.initialize(settings);
     _ready = true;
   }
 
@@ -52,14 +52,14 @@ class NotificationService {
       iOS: DarwinNotificationDetails(),
     );
     await _plugin.zonedSchedule(
-      id: id,
-      title: title,
-      body: body,
-      scheduledDate: tz.TZDateTime.from(at, tz.local),
-      notificationDetails: details,
+      id,
+      title,
+      body,
+      tz.TZDateTime.from(at, tz.local),
+      details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 
-  Future<void> cancel(int id) => _plugin.cancel(id: id);
+  Future<void> cancel(int id) => _plugin.cancel(id);
 }
