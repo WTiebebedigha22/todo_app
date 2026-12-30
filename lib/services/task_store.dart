@@ -78,7 +78,13 @@ class TaskStore {
     );
   }
 
-  int _notificationId(String id) {\n    var hash = 0x811c9dc5;\n    for (final unit in id.codeUnits) {\n      hash = ((hash ^ unit) * 0x01000193) & 0x7fffffff;\n    }\n    return hash;\n  }
+  int _notificationId(String id) {
+    var hash = 0x811c9dc5;
+    for (final unit in id.codeUnits) {
+      hash = ((hash ^ unit) * 0x01000193) & 0x7fffffff;
+    }
+    return hash;
+  }
 
   Future<void> _persist() async {
     await _preferences?.setString(
