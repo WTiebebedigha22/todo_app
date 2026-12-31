@@ -1,6 +1,7 @@
 name: Flutter Android validation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/one-ui-productivity-redesign
@@ -21,6 +22,11 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Restore stable Android debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: todo-app-debug-keystore-v1
       - name: Flutter version
         run: flutter --version
       - name: Resolve dependencies
@@ -29,5 +35,12 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
-      - name: Build Android debug APK
-        run: flutter build apk --debug
+      - name: Build Android release APK
+        run: flutter build apk --release --build-number ${{ github.run_number }}
+      - name: Upload Android release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: todo-app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
